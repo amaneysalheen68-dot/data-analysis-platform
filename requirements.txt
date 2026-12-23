@@ -1,0 +1,15 @@
+streamlit>=1.69
+pandas>=2.0
+numpy
+plotly
+scikit-learn
+scipy
+openpyxl
+xlrd
+xlsxwriter
+matplotlib
+fpdf2
+uharfbuzz
+arabic-reshaper
+python-bidi
+pytest
