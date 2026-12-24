@@ -50,7 +50,7 @@ def histogram(df, col, bins=30, color=None):
     return fig
 
 
-def bar(df, x, y=None, agg="mean", top=15, multiselect=False):
+def bar(df, x, y=None, agg="mean", top=15, multiselect=False, min_count=1):
     if y is None:
         # عدد الصفوف في كل فئة
         table = frequency(df[x], top, multiselect).reset_index()
@@ -61,9 +61,19 @@ def bar(df, x, y=None, agg="mean", top=15, multiselect=False):
         fig.update_traces(texttemplate="%{text}%")
     else:
         # متوسط (أو مجموع...) رقم لكل فئة
-        table = df.groupby(x)[y].agg(agg).dropna().sort_values(ascending=False).head(top).reset_index()
+        groups = df.groupby(x, observed=True)[y]
+        table = groups.agg(agg)[groups.count() >= min_count].dropna().sort_values(ascending=False).head(top).reset_index()
         fig = px.bar(table, x=y, y=short(table[x]), orientation="h", labels={"y": x, y: f"{agg} of {y}"})
     fig.update_layout(yaxis={"categoryorder": "total ascending"}, height=max(400, len(table) * 28))
+    return fig
+
+
+def group_bar(table, func, value):
+    # رسمة لنتيجة الـ group by (نفس ترتيب الجدول)
+    labels = short(table.index)
+    fig = px.bar(x=table[func], y=labels, orientation="h", text=table[func],
+                 labels={"x": f"{func} of {value}", "y": str(table.index.name)})
+    fig.update_layout(yaxis={"autorange": "reversed"}, height=max(350, len(table) * 28))
     return fig
 
 
