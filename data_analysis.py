@@ -42,12 +42,27 @@ def frequency(series, top=15, multiselect=False):
     return pd.DataFrame({"count": counts, "percent": (counts / max(base, 1) * 100).round(2)})
 
 
-def groupby_agg(df, group_col, value_col, funcs, top=20):
+def to_ranges(series, limits=""):
+    # نقسم عمود رقمي لفترات: بحدود المستخدم، أو أوتوماتيك
+    edges = sorted({float(x) for x in limits.split(",") if x.strip()})
+    if edges:
+        return pd.cut(series, [-np.inf, *edges, np.inf])
+    if series.nunique() <= 12:
+        return series
+    return pd.qcut(series, 5, duplicates="drop")
+
+
+def groupby_agg(df, group_col, value_col, funcs, top=20, min_count=1, keep_order=False):
     # مثال: متوسط المرتب لكل دولة
-    table = df.groupby(group_col)[value_col].agg(funcs)
+    groups = df.groupby(group_col, observed=True)[value_col]
+    table = groups.agg(funcs)[groups.count() >= min_count]
+    if keep_order:
+        # الفترات بتفضل بترتيبها الطبيعي
+        table.index = table.index.astype(str)
+    else:
+        table = table.sort_values(funcs[0], ascending=False)
     table.index.name = safe_name(group_col, list(table.columns))
-    table = table.sort_values(funcs[0], ascending=False).head(top)
-    return table.round(2)
+    return table.head(top).round(2)
 
 
 def correlation(df, cols, method="pearson"):
