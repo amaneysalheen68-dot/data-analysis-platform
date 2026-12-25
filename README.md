@@ -10,6 +10,19 @@ Documentation: [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) · Answers to the 
 Built for the *Stack Overflow Developer Survey 2026* project, and tested on a second, unseen dataset
 (`data/test_dataset/employees_messy.csv`).
 
+## My role
+
+Five-person university project. My commits built the integration layer the rest of the team's modules plug into:
+
+| What | Files | Detail |
+|---|---|---|
+| Application shell | `app.py` | 598 lines: the whole Streamlit flow, upload, sheet selection, step navigation, session state, and the wiring between cleaning, analysis, preprocessing, charts and export |
+| Tests | `tests/` | Five pytest files covering the app, filters, summaries and fixes |
+| Documentation | `README.md`, `docs/` | Feature docs, architecture diagram, 16 UI screenshots, presentation and project report |
+| Packaging | `requirements.txt`, `run_app.bat`, `run_app.ipynb`, `.gitignore`, `.streamlit/config.toml` | One-command local run, plus the app theme |
+
+Teammates owned the analysis modules: data loading, cleaning, EDA and charts, preprocessing, reports, and the dashboard.
+
 ## Features
 
 | Section | What it does |
