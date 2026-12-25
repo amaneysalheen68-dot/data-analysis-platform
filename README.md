@@ -3,6 +3,8 @@
 A dynamic Streamlit web application that lets users upload **any CSV or Excel dataset** and automatically
 explore, clean, analyze, visualize, preprocess and export it, without changing the source code.
 
+**Live demo:** [data-analysis-platform.streamlit.app](https://data-analysis-platform-6anphnkrpi8qvz3ohxkmpu.streamlit.app/)
+
 GitHub: https://github.com/amaneysalheen68-dot/data-analysis-platform
 
 Documentation: [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) · Answers to the analysis questions: [docs/Questions_Answers.docx](docs/Questions_Answers.docx) · Screenshots: [docs/screenshots](docs/screenshots)
